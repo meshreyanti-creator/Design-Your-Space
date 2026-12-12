@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard · Atlas Interiors admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="app" hidden>
+  <header class="bar">
+    <a class="mark" href="/admin/dashboard">Atlas Interiors <span class="sr">admin</span></a>
+    <div class="who"><span>Signed in as <strong id="who"></strong></span><button class="btn ghost" id="logout" type="button">Sign out</button></div>
+  </header>
+
+  <div class="shell">
+    <nav class="side" aria-label="Admin sections">
+      <a href="#overview" data-nav="overview">Overview</a>
+      <a href="#security" data-nav="security">Password &amp; security</a>
+      <a href="/" target="_blank" rel="noopener">View site</a>
+    </nav>
+
+    <main>
+      <section class="view" id="overview" aria-labelledby="hOverview">
+        <h1 id="hOverview">Overview</h1>
+        <p class="lead">Welcome back. Here is the state of your admin account.</p>
+        <div class="cards">
+          <div class="card"><h2>Session</h2><p id="expires">–</p><small>Signs out automatically</small></div>
+          <div class="card"><h2>Password</h2><p id="source">–</p><small id="sourceNote"></small></div>
+          <div class="card"><h2>Database</h2><p id="store">–</p><small id="storeNote"></small></div>
+        </div>
+      </section>
+
+      <section class="view" id="security" aria-labelledby="hSecurity" hidden>
+        <h1 id="hSecurity">Password &amp; security</h1>
+        <p class="lead">Change the password you use to sign in. Your admin ID and admin secret stay in Vercel’s environment variables and are never entered on this site.</p>
+        <form class="form" id="pwForm" novalidate>
+          <h2>Change password</h2>
+          <div class="field"><label for="cur">Current password</label><div class="pw"><input id="cur" type="password" autocomplete="current-password" required></div></div>
+          <div class="field">
+            <label for="nw">New password</label><div class="pw"><input id="nw" type="password" autocomplete="new-password" required aria-describedby="reqs"></div>
+            <div class="meter" id="meter" data-level="0" aria-hidden="true"><i></i></div>
+            <p class="hint" id="meterText" aria-live="polite">Strength: enter a password</p>
+          </div>
+          <div class="field"><label for="cf">Confirm new password</label><div class="pw"><input id="cf" type="password" autocomplete="new-password" required></div></div>
+          <ul class="reqs" id="reqs">
+            <li data-r="len">At least 10 characters</li>
+            <li data-r="mix">A letter and a number</li>
+            <li data-r="diff">Different from the current password</li>
+            <li data-r="match">Both new passwords match</li>
+          </ul>
+          <p class="msg" id="pwMsg" role="alert" hidden></p>
+          <button class="btn" type="submit" id="pwBtn">Update password</button>
+        </form>
+        <p class="note">Changing your password signs out every other device.</p>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="/admin/common.js"></script>
+<script src="/admin/dashboard.js"></script>
+</body>
+</html>
